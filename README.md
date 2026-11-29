@@ -1,6 +1,6 @@
 # Soil Moisture Prediction Notebook
 
-This project uses daily meteorological and soil observations from March 1 through September 6, 2010 to predict **10 cm soil moisture** (`cm3/cm3`). The complete workflow is in `Real_of_Good_Soil_Moisture_Final.ipynb`.
+This project uses daily meteorological and soil observations from March 1 through September 6, 2010 to predict **10 cm soil moisture** (`cm3/cm3`). The complete workflow is in `Soil_Moisture_Final.ipynb`.
 
 ## What the notebook does
 
@@ -9,7 +9,7 @@ This project uses daily meteorological and soil observations from March 1 throug
 3. Converts cumulative precipitation into daily precipitation.
 4. Creates lag and rolling-weather features.
 5. Splits the data chronologically to prevent future observations from leaking into training.
-6. Compares eight classical machine-learning regressors, one logistic classifier, and two neural networks.
+6. Compares eight machine-learning regressors, one logistic classifier, and two neural networks.
 7. Reports regression metrics and compares actual versus predicted soil moisture over time.
 
 ## Data sources
@@ -36,7 +36,7 @@ This block checks the merged dataframe shape, date range, duplicate dates, missi
 
 ### 3. Daily precipitation calculation
 
-The data is sorted by date and reset to a clean row index. The cumulative precipitation column is differenced to produce `Daily Precipitation (mm)`.
+The data is sorted by date and reset to a row index. The cumulative precipitation column is differenced to produce `Daily Precipitation (mm)`.
 
 The first precipitation value is `NaN` because there is no previous cumulative value. The first date is removed later during feature cleaning.
 
@@ -202,9 +202,6 @@ Linear Regression and Bayesian Ridge are close behind. The persistence baseline 
 - It contains a limited range of weather and soil-moisture patterns.
 - Results use one chronological split rather than cross-validation.
 - Neural networks use a fixed seed, but one run is not enough to quantify run-to-run uncertainty.
-- The notebook is not a causal analysis; correlations and feature importance should not be interpreted as physical causation.
-- The final markdown summary is present as code cell 12, but it is not the source of the metrics. The metrics above come from the executed `results_df` output.
-
 ## Running the notebook
 
 The notebook is designed for Google Colab because it imports `google.colab.data_table`. It requires pandas, NumPy, matplotlib, seaborn, scikit-learn, and TensorFlow.
