@@ -1,5 +1,4 @@
-# Option 3A: Three Model Evaluation
-
+Option 
 ## Model Metrics
 
 | Depth   | Model             |       R2 |      RMSE |        MAE |        Bias |   Training Samples |   Validation Samples |
