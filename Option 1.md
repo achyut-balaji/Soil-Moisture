@@ -1,4 +1,4 @@
-#Option 1
+Option 1
 ## Model Metrics
 
 | Depth   | Model             |       R2 |      RMSE |        MAE |        Bias |   Training Samples |   Validation Samples |
